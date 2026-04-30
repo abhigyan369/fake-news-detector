@@ -61,4 +61,4 @@ def predict():
             return render_template('index.html', error=f"An error occurred during prediction: {str(e)}")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
