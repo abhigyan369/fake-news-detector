@@ -1,4 +1,5 @@
 # 📰 Fake News Detection Web App
+live link - https://fake-news-detector-1ylq.onrender.com/
 
 A full-stack machine learning web application that detects whether a news article is **Fake or Real** using Natural Language Processing (NLP) and a trained classification model.
 
