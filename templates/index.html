@@ -13,8 +13,11 @@
         <h1>📰 Fake News Detector</h1>
         <p class="subtitle">Enter a news snippet below to check its authenticity.</p>
 
-        <form action="/predict" method="POST">
-            <textarea name="news_text" rows="8" placeholder="Paste the news article excerpt here..." required>{{ original_text if original_text else '' }}</textarea>
+        <form action="/predict" method="POST" class="analysis-form">
+            <div class="input-scanner">
+                <textarea name="news_text" rows="8" placeholder="Paste the news article excerpt here..." required>{{ original_text if original_text else '' }}</textarea>
+                <div class="magnifier" aria-hidden="true"></div>
+            </div>
 
             <button type="submit" class="analyze-btn">Analyze Text</button>
         </form>
@@ -33,6 +36,27 @@
             </div>
         {% endif %}
     </div>
+
+    <script>
+        const analysisForm = document.querySelector('.analysis-form');
+        const analyzeButton = document.querySelector('.analyze-btn');
+
+        analysisForm.addEventListener('submit', (event) => {
+            if (analysisForm.dataset.submitting === 'true') {
+                return;
+            }
+
+            event.preventDefault();
+            analysisForm.dataset.submitting = 'true';
+            analysisForm.classList.add('is-analyzing');
+            analyzeButton.disabled = true;
+            analyzeButton.textContent = 'Analyzing...';
+
+            window.setTimeout(() => {
+                analysisForm.submit();
+            }, 1100);
+        });
+    </script>
 </body>
         
 </html>
